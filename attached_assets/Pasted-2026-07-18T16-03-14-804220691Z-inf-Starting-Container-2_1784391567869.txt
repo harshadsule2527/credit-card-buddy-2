@@ -1,0 +1,81 @@
+2026-07-18T16:03:14.804220691Z [inf]  Starting Container
+2026-07-18T16:03:15.629738702Z [err]  /app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218
+2026-07-18T16:03:15.629742842Z [err]            throw new PathError(`Missing parameter name at index ${index}`, str);
+2026-07-18T16:03:15.629747062Z [err]                  ^
+2026-07-18T16:03:15.629752232Z [err]  
+2026-07-18T16:03:15.629756372Z [err]  
+2026-07-18T16:03:15.629760022Z [err]  PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError for info
+2026-07-18T16:03:15.629764082Z [err]      at consumeUntil (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218:17)
+2026-07-18T16:03:15.629767872Z [err]      at parse (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:262:24)
+2026-07-18T16:03:15.629775682Z [err]      at process (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:466:52)
+2026-07-18T16:03:15.629779252Z [err]      at pathToRegexp (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:478:3)
+2026-07-18T16:03:15.629782862Z [err]      at Object.match (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:416:28)
+2026-07-18T16:03:15.629786482Z [err]      at matcher (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:86:23)
+2026-07-18T16:03:15.629789382Z [err]      at new Layer (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:93:62)
+2026-07-18T16:03:15.629793012Z [err]      at Function.route (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/index.js:428:17)
+2026-07-18T16:03:15.629796442Z [err]      at Function.route (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:257:22)
+2026-07-18T16:03:15.629800181Z [err]      at Function.app2.<computed> (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:478:22) {
+2026-07-18T16:03:15.631018708Z [err]    originalPath: '*'
+2026-07-18T16:03:15.631027108Z [err]  }
+2026-07-18T16:03:15.631033358Z [err]  
+2026-07-18T16:03:15.631037758Z [err]  Node.js v20.19.2
+2026-07-18T16:03:15.810371492Z [err]  /app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218
+2026-07-18T16:03:15.810375842Z [err]            throw new PathError(`Missing parameter name at index ${index}`, str);
+2026-07-18T16:03:15.810380312Z [err]                  ^
+2026-07-18T16:03:15.810385082Z [err]  
+2026-07-18T16:03:15.810389232Z [err]  
+2026-07-18T16:03:15.810393122Z [err]  PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError for info
+2026-07-18T16:03:15.810396732Z [err]      at consumeUntil (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218:17)
+2026-07-18T16:03:15.810401222Z [err]      at parse (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:262:24)
+2026-07-18T16:03:15.810405012Z [err]      at process (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:466:52)
+2026-07-18T16:03:15.810408852Z [err]      at pathToRegexp (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:478:3)
+2026-07-18T16:03:15.810413052Z [err]      at Object.match (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:416:28)
+2026-07-18T16:03:15.810416861Z [err]      at matcher (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:86:23)
+2026-07-18T16:03:15.810420701Z [err]      at new Layer (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:93:62)
+2026-07-18T16:03:15.810424131Z [err]      at Function.route (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/index.js:428:17)
+2026-07-18T16:03:15.810427491Z [err]      at Function.route (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:257:22)
+2026-07-18T16:03:15.810431431Z [err]      at Function.app2.<computed> (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:478:22) {
+2026-07-18T16:03:15.811703486Z [err]    originalPath: '*'
+2026-07-18T16:03:15.811708656Z [err]  }
+2026-07-18T16:03:15.811712816Z [err]  
+2026-07-18T16:03:15.811716506Z [err]  Node.js v20.19.2
+2026-07-18T16:03:16.757456971Z [err]  /app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218
+2026-07-18T16:03:16.757464971Z [err]            throw new PathError(`Missing parameter name at index ${index}`, str);
+2026-07-18T16:03:16.757471661Z [err]                  ^
+2026-07-18T16:03:16.757474711Z [err]  
+2026-07-18T16:03:16.757477671Z [err]  
+2026-07-18T16:03:16.757481141Z [err]  PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError for info
+2026-07-18T16:03:16.757484841Z [err]      at consumeUntil (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218:17)
+2026-07-18T16:03:16.757487301Z [err]      at parse (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:262:24)
+2026-07-18T16:03:16.757490201Z [err]      at process (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:466:52)
+2026-07-18T16:03:16.757493371Z [err]      at pathToRegexp (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:478:3)
+2026-07-18T16:03:16.757496231Z [err]      at Object.match (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:416:28)
+2026-07-18T16:03:16.757498561Z [err]      at matcher (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:86:23)
+2026-07-18T16:03:16.757501051Z [err]      at new Layer (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:93:62)
+2026-07-18T16:03:16.757503801Z [err]      at Function.route (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/index.js:428:17)
+2026-07-18T16:03:16.757508711Z [err]      at Function.route (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:257:22)
+2026-07-18T16:03:16.757511661Z [err]      at Function.app2.<computed> (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:478:22) {
+2026-07-18T16:03:16.758663058Z [err]    originalPath: '*'
+2026-07-18T16:03:16.758667178Z [err]  }
+2026-07-18T16:03:16.758671008Z [err]  
+2026-07-18T16:03:16.758673348Z [err]  Node.js v20.19.2
+2026-07-18T16:03:17.806497667Z [err]      at Function.app2.<computed> (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:478:22) {
+2026-07-18T16:03:17.806515067Z [err]      at parse (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:262:24)
+2026-07-18T16:03:17.806515077Z [err]  /app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218
+2026-07-18T16:03:17.806524877Z [err]            throw new PathError(`Missing parameter name at index ${index}`, str);
+2026-07-18T16:03:17.806527827Z [err]      at process (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:466:52)
+2026-07-18T16:03:17.806531387Z [err]                  ^
+2026-07-18T16:03:17.806535927Z [err]  
+2026-07-18T16:03:17.806539517Z [err]  
+2026-07-18T16:03:17.806540257Z [err]      at pathToRegexp (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:478:3)
+2026-07-18T16:03:17.806544067Z [err]  PathError [TypeError]: Missing parameter name at index 1: *; visit https://git.new/pathToRegexpError for info
+2026-07-18T16:03:17.806544347Z [err]      at Object.match (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:416:28)
+2026-07-18T16:03:17.806548027Z [err]      at consumeUntil (/app/node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/src/index.ts:218:17)
+2026-07-18T16:03:17.806548417Z [err]      at matcher (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:86:23)
+2026-07-18T16:03:17.806552417Z [err]      at new Layer (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/lib/layer.js:93:62)
+2026-07-18T16:03:17.806556987Z [err]      at Function.route (/app/node_modules/.pnpm/router@2.2.0/node_modules/router/index.js:428:17)
+2026-07-18T16:03:17.806656506Z [err]      at Function.route (/app/node_modules/.pnpm/express@5.2.1/node_modules/express/lib/application.js:257:22)
+2026-07-18T16:03:17.808102828Z [err]    originalPath: '*'
+2026-07-18T16:03:17.808107978Z [err]  }
+2026-07-18T16:03:17.808112058Z [err]  
+2026-07-18T16:03:17.808115188Z [err]  Node.js v20.19.2

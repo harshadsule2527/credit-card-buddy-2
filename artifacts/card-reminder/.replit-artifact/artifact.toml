@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Credit Card Reminder"
+version = "1.0.0"
+id = "artifacts/card-reminder"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25562
+
+[services.development]
+run = "pnpm --filter @workspace/card-reminder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/card-reminder", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/card-reminder/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25562"
+BASE_PATH = "/"

@@ -1,0 +1,523 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Credit Card Bill Reminder API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: cards
+    description: Credit card management
+  - name: bills
+    description: Bill tracking
+  - name: dashboard
+    description: Dashboard and summary data
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /cards:
+    get:
+      operationId: listCards
+      tags: [cards]
+      summary: List all credit cards
+      responses:
+        "200":
+          description: List of credit cards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CreditCard"
+    post:
+      operationId: createCard
+      tags: [cards]
+      summary: Add a new credit card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreditCardInput"
+      responses:
+        "201":
+          description: Card created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditCard"
+        "400":
+          description: Validation error
+
+  /cards/{id}:
+    get:
+      operationId: getCard
+      tags: [cards]
+      summary: Get a single credit card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Credit card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditCard"
+        "404":
+          description: Not found
+    put:
+      operationId: updateCard
+      tags: [cards]
+      summary: Update a credit card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreditCardUpdate"
+      responses:
+        "200":
+          description: Updated card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditCard"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteCard
+      tags: [cards]
+      summary: Delete a credit card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /cards/{id}/bills:
+    get:
+      operationId: listCardBills
+      tags: [cards]
+      summary: Get all bills for a specific card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bills for the card
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bill"
+
+  /bills:
+    get:
+      operationId: listBills
+      tags: [bills]
+      summary: List all bills
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, paid, overdue]
+      responses:
+        "200":
+          description: List of bills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bill"
+    post:
+      operationId: createBill
+      tags: [bills]
+      summary: Create a new bill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillInput"
+      responses:
+        "201":
+          description: Bill created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "400":
+          description: Validation error
+
+  /bills/{id}:
+    get:
+      operationId: getBill
+      tags: [bills]
+      summary: Get a single bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+    put:
+      operationId: updateBill
+      tags: [bills]
+      summary: Update a bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillUpdate"
+      responses:
+        "200":
+          description: Updated bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteBill
+      tags: [bills]
+      summary: Delete a bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /bills/{id}/pay:
+    patch:
+      operationId: markBillPaid
+      tags: [bills]
+      summary: Mark a bill as paid
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bill marked as paid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/upcoming:
+    get:
+      operationId: getUpcomingBills
+      tags: [dashboard]
+      summary: Get bills due in the next 7 days
+      responses:
+        "200":
+          description: Upcoming bills with card details
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BillWithCard"
+
+  /dashboard/overdue:
+    get:
+      operationId: getOverdueBills
+      tags: [dashboard]
+      summary: Get all overdue bills
+      responses:
+        "200":
+          description: Overdue bills with card details
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BillWithCard"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    CreditCard:
+      type: object
+      required: [id, name, bank, lastFourDigits, dueDayOfMonth, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        bank:
+          type: string
+        lastFourDigits:
+          type: string
+        creditLimit:
+          type: ["number", "null"]
+        dueDayOfMonth:
+          type: integer
+          description: Day of month when bill is due (1-31)
+        billingCycleDay:
+          type: ["integer", "null"]
+          description: Day of month when billing cycle starts
+        minimumPayment:
+          type: ["number", "null"]
+        color:
+          type: ["string", "null"]
+          description: Card color for UI display
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    CreditCardInput:
+      type: object
+      required: [name, bank, lastFourDigits, dueDayOfMonth]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        bank:
+          type: string
+          minLength: 1
+        lastFourDigits:
+          type: string
+          minLength: 4
+          maxLength: 4
+        creditLimit:
+          type: ["number", "null"]
+        dueDayOfMonth:
+          type: integer
+          minimum: 1
+          maximum: 31
+        billingCycleDay:
+          type: ["integer", "null"]
+          minimum: 1
+          maximum: 31
+        minimumPayment:
+          type: ["number", "null"]
+        color:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    CreditCardUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        bank:
+          type: string
+          minLength: 1
+        lastFourDigits:
+          type: string
+          minLength: 4
+          maxLength: 4
+        creditLimit:
+          type: ["number", "null"]
+        dueDayOfMonth:
+          type: integer
+          minimum: 1
+          maximum: 31
+        billingCycleDay:
+          type: ["integer", "null"]
+          minimum: 1
+          maximum: 31
+        minimumPayment:
+          type: ["number", "null"]
+        color:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    Bill:
+      type: object
+      required: [id, cardId, amount, dueDate, status, createdAt]
+      properties:
+        id:
+          type: integer
+        cardId:
+          type: integer
+        amount:
+          type: number
+        dueDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [pending, paid, overdue]
+        minimumPayment:
+          type: ["number", "null"]
+        paidAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    BillInput:
+      type: object
+      required: [cardId, amount, dueDate]
+      properties:
+        cardId:
+          type: integer
+        amount:
+          type: number
+          minimum: 0
+        dueDate:
+          type: string
+          format: date
+        minimumPayment:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+
+    BillUpdate:
+      type: object
+      properties:
+        amount:
+          type: number
+          minimum: 0
+        dueDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [pending, paid, overdue]
+        minimumPayment:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+
+    BillWithCard:
+      type: object
+      required: [id, cardId, amount, dueDate, status, createdAt, card]
+      properties:
+        id:
+          type: integer
+        cardId:
+          type: integer
+        amount:
+          type: number
+        dueDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [pending, paid, overdue]
+        minimumPayment:
+          type: ["number", "null"]
+        paidAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        card:
+          $ref: "#/components/schemas/CreditCard"
+
+    DashboardSummary:
+      type: object
+      required: [totalCards, totalOutstanding, overdueCount, dueSoonCount, totalPaidThisMonth, overdueAmount, dueSoonAmount]
+      properties:
+        totalCards:
+          type: integer
+        totalOutstanding:
+          type: number
+          description: Total amount of all pending/overdue bills
+        overdueCount:
+          type: integer
+        dueSoonCount:
+          type: integer
+          description: Bills due within 7 days
+        totalPaidThisMonth:
+          type: number
+        overdueAmount:
+          type: number
+        dueSoonAmount:
+          type: number

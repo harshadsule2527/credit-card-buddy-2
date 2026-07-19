@@ -1,4 +1,5 @@
 import type { CreditCard } from "@workspace/api-client-react/api.schemas";
+import { formatCurrency } from "@/lib/format";
 
 // Maps a hex color to a pleasing gradient pair
 function getGradient(color: string | null | undefined): { from: string; via: string } {
@@ -79,7 +80,7 @@ export function CreditCardVisual({ card, className = "" }: CreditCardVisualProps
           <div className="text-right">
             <p className="text-[10px] uppercase tracking-wider opacity-60 mb-0.5">Credit Limit</p>
             <p className="text-sm font-semibold">
-              {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(card.creditLimit)}
+              {formatCurrency(card.creditLimit, { maximumFractionDigits: 0 })}
             </p>
           </div>
         )}

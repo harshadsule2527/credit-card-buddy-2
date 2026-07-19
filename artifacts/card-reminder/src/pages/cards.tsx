@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { Link } from "wouter";
 import type { CreditCard } from "@workspace/api-client-react/api.schemas";
 import { CreditCardVisual } from "@/components/credit-card-visual";
+import { formatCurrency } from "@/lib/format";
 
 export default function CardsPage() {
   const queryClient = useQueryClient();
@@ -58,7 +59,7 @@ export default function CardsPage() {
 
   const formatMoney = (amount: number | null | undefined) => {
     if (amount === null || amount === undefined) return "N/A";
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
+    return formatCurrency(amount, { maximumFractionDigits: 0 });
   };
 
   return (

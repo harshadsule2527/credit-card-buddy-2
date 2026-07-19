@@ -2,6 +2,7 @@ import { Router } from "express";
 import { eq, and, sql } from "drizzle-orm";
 import { db, billsTable, creditCardsTable } from "@workspace/db";
 import { parseBillWithCard } from "../lib/transformers";
+import { todayIST, daysFromTodayIST, startOfMonthIST, endOfMonthIST } from "../lib/dates";
 import {
   GetDashboardSummaryResponse,
   GetUpcomingBillsResponse,
@@ -10,28 +11,10 @@ import {
 
 const router = Router();
 
-function getTodayStr(): string {
-  return new Date().toISOString().split("T")[0];
-}
-
-function getSevenDaysFromNow(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 7);
-  return d.toISOString().split("T")[0];
-}
-
-function getStartOfMonth(): string {
-  const d = new Date();
-  d.setDate(1);
-  return d.toISOString().split("T")[0];
-}
-
-function getEndOfMonth(): string {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  d.setDate(0);
-  return d.toISOString().split("T")[0];
-}
+const getTodayStr = todayIST;
+const getSevenDaysFromNow = () => daysFromTodayIST(7);
+const getStartOfMonth = startOfMonthIST;
+const getEndOfMonth = endOfMonthIST;
 
 router.get("/dashboard/summary", async (req, res): Promise<void> => {
   const today = getTodayStr();

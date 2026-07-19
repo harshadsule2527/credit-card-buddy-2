@@ -2,6 +2,7 @@ import { Router } from "express";
 import { eq, and, sql } from "drizzle-orm";
 import { db, billsTable } from "@workspace/db";
 import { parseBill } from "../lib/transformers";
+import { todayIST } from "../lib/dates";
 import {
   CreateBillBody,
   UpdateBillBody,
@@ -27,7 +28,7 @@ router.get("/bills", async (req, res): Promise<void> => {
   }
   const { status } = queryParsed.data;
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = todayIST();
   // Auto-mark past-due pending bills as overdue
   await db.update(billsTable)
     .set({ status: "overdue" })

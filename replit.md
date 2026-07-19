@@ -14,7 +14,7 @@ A personal finance app to track all your credit cards and get reminded of upcomi
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 22, TypeScript 5.9
 - Frontend: React + Vite (artifacts/card-reminder)
 - API: Express 5 (artifacts/api-server)
 - DB: PostgreSQL + Drizzle ORM

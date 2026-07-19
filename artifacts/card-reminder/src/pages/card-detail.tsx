@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { BillForm } from "@/components/bill-form";
 import { CreditCardVisual } from "@/components/credit-card-visual";
 import type { Bill } from "@workspace/api-client-react/api.schemas";
+import { formatCurrency } from "@/lib/format";
 
 export default function CardDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -99,8 +100,7 @@ export default function CardDetailPage() {
     );
   }
 
-  const formatMoney = (amount: number) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+  const formatMoney = (amount: number) => formatCurrency(amount);
 
   const getDueBadge = (bill: Bill) => {
     if (bill.status === 'paid') return null;

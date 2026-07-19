@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { BillForm } from "@/components/bill-form";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { ListBillsStatus, Bill } from "@workspace/api-client-react/api.schemas";
+import { formatCurrency } from "@/lib/format";
 
 export default function BillsPage() {
   const queryClient = useQueryClient();
@@ -81,8 +82,7 @@ export default function BillsPage() {
     }
   });
 
-  const formatMoney = (amount: number) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+  const formatMoney = (amount: number) => formatCurrency(amount);
 
   const getDueDateDisplay = (bill: Bill) => {
     const due = parseISO(bill.dueDate);

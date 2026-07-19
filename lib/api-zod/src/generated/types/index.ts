@@ -16,6 +16,7 @@ export * from './billWithCardStatus';
 export * from './creditCard';
 export * from './creditCardInput';
 export * from './creditCardUpdate';
+export * from './currentUser';
 export * from './dashboardSummary';
 export * from './healthStatus';
 export * from './listBillsParams';

@@ -380,3 +380,14 @@ export const GetOverdueBillsResponseItem = zod.object({
 export const GetOverdueBillsResponse = zod.array(GetOverdueBillsResponseItem)
 
 
+/**
+ * @summary Get the currently authenticated user
+ */
+export const GetCurrentUserResponse = zod.object({
+  "id": zod.number(),
+  "email": zod.string(),
+  "name": zod.string().nullish(),
+  "avatarUrl": zod.string().nullish()
+})
+
+

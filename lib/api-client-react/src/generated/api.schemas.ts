@@ -9,6 +9,15 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface CurrentUser {
+  id: number;
+  email: string;
+  /** @nullable */
+  name?: string | null;
+  /** @nullable */
+  avatarUrl?: string | null;
+}
+
 export interface CreditCard {
   id: number;
   name: string;

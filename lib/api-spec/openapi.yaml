@@ -16,6 +16,8 @@ tags:
     description: Bill tracking
   - name: dashboard
     description: Dashboard and summary data
+  - name: auth
+    description: Authentication and current user
 
 paths:
   /healthz:
@@ -309,6 +311,21 @@ paths:
                 items:
                   $ref: "#/components/schemas/BillWithCard"
 
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get the currently authenticated user
+      responses:
+        "200":
+          description: The authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentUser"
+        "401":
+          description: Not authenticated
+
 components:
   schemas:
     HealthStatus:
@@ -318,6 +335,19 @@ components:
           type: string
       required:
         - status
+
+    CurrentUser:
+      type: object
+      required: [id, email]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: ["string", "null"]
+        avatarUrl:
+          type: ["string", "null"]
 
     CreditCard:
       type: object

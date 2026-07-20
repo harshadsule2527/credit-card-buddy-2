@@ -1,0 +1,36 @@
+# Dependencies — reinstalled inside the image
+**/node_modules
+
+# Build output — regenerated inside the image
+**/dist
+**/out-tsc
+**/*.tsbuildinfo
+
+# Secrets and local env — never bake into an image
+.env
+.env.*
+!.env.example
+
+# Runtime CA bundle — host-mounted at deploy time, not baked into the image
+certs/
+
+# Git and CI
+.git
+.github
+
+# Editor / OS cruft
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Local tooling / caches
+.cache
+.local
+.replit
+.replitignore
+attached_assets
+
+# Docs not needed at runtime
+*.md
+!replit.md

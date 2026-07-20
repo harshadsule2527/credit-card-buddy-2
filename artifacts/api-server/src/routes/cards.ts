@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db, creditCardsTable, billsTable } from "@workspace/db";
 import {
   CreateCardBody,
@@ -19,7 +19,11 @@ import { parseCard, parseBill } from "../lib/transformers";
 const router = Router();
 
 router.get("/cards", async (req, res): Promise<void> => {
-  const cards = await db.select().from(creditCardsTable).orderBy(creditCardsTable.createdAt);
+  const cards = await db
+    .select()
+    .from(creditCardsTable)
+    .where(eq(creditCardsTable.userId, req.userId!))
+    .orderBy(creditCardsTable.createdAt);
   res.json(ListCardsResponse.parse(cards.map(parseCard)));
 });
 
@@ -31,6 +35,7 @@ router.post("/cards", async (req, res): Promise<void> => {
   }
   const { data } = parsed;
   const [card] = await db.insert(creditCardsTable).values({
+    userId: req.userId!,
     name: data.name,
     bank: data.bank,
     lastFourDigits: data.lastFourDigits,
@@ -51,7 +56,10 @@ router.get("/cards/:id", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Invalid id" });
     return;
   }
-  const [card] = await db.select().from(creditCardsTable).where(eq(creditCardsTable.id, params.data.id));
+  const [card] = await db
+    .select()
+    .from(creditCardsTable)
+    .where(and(eq(creditCardsTable.id, params.data.id), eq(creditCardsTable.userId, req.userId!)));
   if (!card) {
     res.status(404).json({ error: "Card not found" });
     return;
@@ -83,7 +91,11 @@ router.put("/cards/:id", async (req, res): Promise<void> => {
   if (data.color !== undefined) updates.color = data.color ?? null;
   if (data.notes !== undefined) updates.notes = data.notes ?? null;
 
-  const [card] = await db.update(creditCardsTable).set(updates).where(eq(creditCardsTable.id, params.data.id)).returning();
+  const [card] = await db
+    .update(creditCardsTable)
+    .set(updates)
+    .where(and(eq(creditCardsTable.id, params.data.id), eq(creditCardsTable.userId, req.userId!)))
+    .returning();
   if (!card) {
     res.status(404).json({ error: "Card not found" });
     return;
@@ -98,7 +110,9 @@ router.delete("/cards/:id", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Invalid id" });
     return;
   }
-  await db.delete(creditCardsTable).where(eq(creditCardsTable.id, params.data.id));
+  await db
+    .delete(creditCardsTable)
+    .where(and(eq(creditCardsTable.id, params.data.id), eq(creditCardsTable.userId, req.userId!)));
   res.status(204).send();
 });
 
@@ -109,8 +123,17 @@ router.get("/cards/:id/bills", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Invalid id" });
     return;
   }
+  // Ensure the card belongs to the caller before listing its bills.
+  const [card] = await db
+    .select({ id: creditCardsTable.id })
+    .from(creditCardsTable)
+    .where(and(eq(creditCardsTable.id, params.data.id), eq(creditCardsTable.userId, req.userId!)));
+  if (!card) {
+    res.status(404).json({ error: "Card not found" });
+    return;
+  }
   const bills = await db.select().from(billsTable)
-    .where(eq(billsTable.cardId, params.data.id))
+    .where(and(eq(billsTable.cardId, params.data.id), eq(billsTable.userId, req.userId!)))
     .orderBy(billsTable.dueDate);
   res.json(ListCardBillsResponse.parse(bills.map(parseBill)));
 });

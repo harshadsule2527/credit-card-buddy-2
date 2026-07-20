@@ -1,9 +1,10 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, CreditCard, Receipt, Menu, Bell, Search, User } from "lucide-react";
+import { LayoutDashboard, CreditCard, Receipt, Menu, Bell, Search, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ReactNode } from "react";
 import { format } from "date-fns";
+import { useAuth, logout } from "@/lib/auth";
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -30,6 +31,9 @@ export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const { title } = getPageTitle(location);
   const today = format(new Date(), "EEEE, MMMM d");
+  const { user } = useAuth();
+  const displayName = user?.name || user?.email || "Account";
+  const firstName = displayName.split(/[@ ]/)[0];
 
   const NavLinks = () => (
     <>
@@ -108,14 +112,29 @@ export function Layout({ children }: { children: ReactNode }) {
 
         {/* User */}
         <div className="p-3 border-t border-sidebar-border/50">
-          <div className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-sidebar-accent/50 transition-colors cursor-default">
-            <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0">
-              <User className="h-4 w-4 text-primary" />
+          <div className="flex items-center gap-3 px-2 py-2 rounded-lg">
+            <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0 overflow-hidden">
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+              ) : (
+                <User className="h-4 w-4 text-primary" />
+              )}
             </div>
             <div className="flex-1 overflow-hidden">
-              <p className="truncate text-sm font-medium text-sidebar-foreground">Alex Accounter</p>
-              <p className="truncate text-xs text-sidebar-foreground/40">alex@cardtrack.app</p>
+              <p className="truncate text-sm font-medium text-sidebar-foreground">{displayName}</p>
+              {user?.email && (
+                <p className="truncate text-xs text-sidebar-foreground/40">{user.email}</p>
+              )}
             </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 shrink-0 text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              onClick={() => void logout()}
+              title="Log out"
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
           </div>
         </div>
       </aside>
@@ -125,7 +144,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {/* Top bar */}
         <header className="hidden md:flex h-16 items-center justify-between px-8 border-b bg-card/80 backdrop-blur shrink-0">
           <div className="flex flex-col justify-center">
-            <p className="text-sm font-semibold text-foreground">{getGreeting()}, Alex 👋</p>
+            <p className="text-sm font-semibold text-foreground">{getGreeting()}, {firstName} 👋</p>
             <p className="text-xs text-muted-foreground">{today} · {title}</p>
           </div>
           <div className="flex items-center gap-2">

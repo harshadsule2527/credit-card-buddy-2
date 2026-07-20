@@ -1,9 +1,13 @@
-import { pgTable, serial, text, integer, numeric, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, numeric, timestamp, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
+import { usersTable } from "./users";
 
 export const creditCardsTable = pgTable("credit_cards", {
   id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => usersTable.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
   bank: text("bank").notNull(),
   lastFourDigits: text("last_four_digits").notNull(),
@@ -14,8 +18,9 @@ export const creditCardsTable = pgTable("credit_cards", {
   color: text("color"),
   notes: text("notes"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
+}, (table) => [index("credit_cards_user_id_idx").on(table.userId)]);
 
-export const insertCreditCardSchema = createInsertSchema(creditCardsTable).omit({ id: true, createdAt: true });
+// userId is derived from the authenticated session, never from the request body.
+export const insertCreditCardSchema = createInsertSchema(creditCardsTable).omit({ id: true, userId: true, createdAt: true });
 export type InsertCreditCard = z.infer<typeof insertCreditCardSchema>;
 export type CreditCard = typeof creditCardsTable.$inferSelect;

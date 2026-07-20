@@ -10,11 +10,11 @@ A personal finance app to track all your credit cards and get reminded of upcomi
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APP_URL` (see `.env.example`)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 22, TypeScript 5.9
 - Frontend: React + Vite (artifacts/card-reminder)
 - API: Express 5 (artifacts/api-server)
 - DB: PostgreSQL + Drizzle ORM

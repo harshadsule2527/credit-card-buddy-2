@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
+import { formatCurrency } from "@/lib/format";
 
 export default function Dashboard() {
   const queryClient = useQueryClient();
@@ -29,8 +30,7 @@ export default function Dashboard() {
     }
   });
 
-  const fmt = (amount: number) =>
-    new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'USD' }).format(amount);
+  const fmt = (amount: number) => formatCurrency(amount);
 
   const daysOverdue = (dueDateStr: string) => {
     const diff = differenceInDays(new Date(), parseISO(dueDateStr));

@@ -32,6 +32,9 @@ node_modules
 .env.local
 .env.*.local
 
+# runtime TLS material (RDS CA bundle, mounted on the host)
+certs/
+
 # misc
 /.sass-cache
 /connect.lock

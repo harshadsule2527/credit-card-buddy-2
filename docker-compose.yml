@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# CardTrack — single-box deployment (EC2)
+#
+#   app   — the Node service (API + static frontend), built from the Dockerfile
+#   caddy — reverse proxy that terminates TLS and auto-provisions a free
+#           Let's Encrypt certificate for your DuckDNS domain.
+#
+# The app is NOT published to the host directly; only Caddy exposes ports 80/443.
+# This keeps the raw HTTP app off the public internet.
+#
+# Usage:  docker compose up -d --build
+# Env:    reads ./.env (copy from .env.production.example and fill in)
+# ---------------------------------------------------------------------------
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # The app listens here; Caddy proxies to it over the internal network.
+      PORT: 8080
+      NODE_ENV: production
+    expose:
+      - "8080"
+    volumes:
+      # RDS CA bundle for verified TLS to the database. Download it next to this
+      # file before `up` (see AWS_DEPLOY.md Step 8). If you don't use verified
+      # TLS (DATABASE_SSL_CA_PATH unset), you can delete this mount.
+      - ./rds-global-bundle.pem:/app/rds-global-bundle.pem:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Referenced in the Caddyfile; set APP_DOMAIN in .env (e.g. cardtrack.duckdns.org)
+      APP_DOMAIN: ${APP_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
